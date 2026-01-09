@@ -1,0 +1,48 @@
+services:
+  wb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 8000:8000
+    depends_on:
+      - redis
+    networks:
+      - my_net
+    working_dir: /app
+    command: uvicorn src.main:app --host=0.0.0.0 --reload
+    volumes:
+      - ./src:/app/src
+
+  celery:
+    build: .
+    networks:
+      - my_net
+    depends_on:
+      - wb
+    working_dir: /app
+    volumes:
+      - ./src:/app/src
+    command: celery -A src.celery_.main worker --loglevel=info
+
+  celery-beat:
+    build: .
+    networks:
+      - my_net
+    depends_on:
+      - wb
+    working_dir: /app
+    volumes:
+      - ./src:/app/src
+    command: celery -A src.celery_.main beat --loglevel=info
+
+  redis:
+    image: redis:latest
+    networks:
+      - my_net
+    ports:
+      - 6379:6379
+
+networks:
+  my_net:
+    driver: bridge
