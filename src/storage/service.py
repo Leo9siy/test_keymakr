@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 
-from src.schemas import TaskCreateSchema, TaskDetailSchema, TaskListSchema, TaskResponseSchema
+from src.schemas.tasks import TaskCreateSchema, TaskDetailSchema, TaskListSchema, TaskResponseSchema
 from src.storage.models import Task
 
 

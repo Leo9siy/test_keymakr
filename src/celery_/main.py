@@ -13,11 +13,11 @@ app = Celery(
 # celery -A src.celery_.main worker --loglevel=info --pool=solo
 
 
-app.autodiscover_tasks(["src.scripts.scratch"])
+app.autodiscover_tasks(["src.scripts.scratch.main_script"])
 
 app.conf.beat_schedule = {
     "fetch-every-5-seconds": {
-        "task": "src.scripts.scratch.scratch_task",
+        "task": "src.scripts.scratch.main_script.scratch_task",
         "schedule": timedelta(seconds=5)
     }
 }

@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from src.depencies import get_service
-from src.schemas import TaskCreateSchema
+from src.schemas.tasks import TaskCreateSchema
 from src.storage.service import TaskService
 
 

@@ -7,7 +7,7 @@ from src.celery_.main import app
 
 
 FETCH_URL = "https://jsonplaceholder.typicode.com/users"
-CSV_FILENAME = "src/scripts/tasks.csv"
+CSV_FILENAME = "src/scripts/scratch/tasks.csv"
 
 
 async def fetch():
